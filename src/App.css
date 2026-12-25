@@ -148,14 +148,74 @@ html {
   opacity: 0.85;
 }
 .profile-image {
-  width: 500px;
+  width: 100%;
+  max-width: 500px;
   height: auto;
-  margin-left: 150px;
+  margin-left: 80px;
   object-fit: contain;
   background: transparent;
+  display: block;
   filter: drop-shadow(0 15px 35px rgba(0, 0, 0, 0.3));
 }
+@media (max-width: 1024px) {
+  .profile-image {
+    max-width: 380px;
+  }
+}
 
+/* Mobile */
+@media (max-width: 768px) {
+  .home {
+    flex-direction: column;
+    text-align: center;
+    padding: 50px 5%;
+    gap: 30px;
+  }
+
+  .home-content {
+    max-width: 100%;
+  }
+
+  .home h1 {
+    font-size: clamp(25px, 6vw, 36px);
+    white-space: normal;
+  }
+
+  .home h2 {
+    font-size: 22px;
+  }
+
+  .description {
+    font-size: 15px;
+  }
+
+  .home-buttons {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .profile-image {
+    width: 85%;
+    max-width: 320px;
+    margin: 0 auto;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .profile-image {
+    width: 90%;
+    max-width: 260px;
+  }
+
+  .home h1 {
+    font-size: 27px;
+  }
+
+  .home h2 {
+    font-size: 19px;
+  }
+}
 /* Mobile responsive */
 
 @media (max-width: 768px) {
