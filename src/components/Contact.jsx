@@ -1,7 +1,9 @@
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import emailjs from "@emailjs/browser";
 
 function Contact() {
+  const formRef = useRef(null);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -10,6 +12,11 @@ function Contact() {
     message: ""
   });
 
+  const [loading, setLoading] = useState(false);
+  const [status, setStatus] = useState("");
+
+  const whatsappNumber = "919960977239";
+
   const handleChange = (e) => {
     setFormData({
       ...formData,
@@ -17,28 +24,63 @@ function Contact() {
     });
   };
 
-  const handleSubmit = (e) => {
+  // Send message through EmailJS
+  const handleSendEmail = async (e) => {
     e.preventDefault();
 
-    const recipient = "your-email@example.com";
+    setLoading(true);
+    setStatus("");
 
-    const emailBody = `
+    try {
+      await emailjs.send(
+        "service_kn84xfq",
+        "template_wgiw0br",
+        {
+          from_name: formData.name,
+          from_email: formData.email,
+          subject: formData.subject,
+          message: formData.message
+        },
+        "zSXMPCUhkG51EqVO4"
+      );
+
+      setStatus("Email sent successfully!");
+
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: ""
+      });
+
+    } catch (error) {
+      console.error("Email error:", error);
+      setStatus("Unable to send email. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Send message through WhatsApp
+  const handleSendWhatsApp = () => {
+    if (!formRef.current.reportValidity()) return;
+
+    const whatsappMessage = `
 Name: ${formData.name}
 Email: ${formData.email}
+Subject: ${formData.subject}
 
 Message:
 ${formData.message}
     `;
 
-    const mailtoLink =
-      `mailto:${recipient}?subject=${encodeURIComponent(formData.subject)}&body=${encodeURIComponent(emailBody)}`;
+    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
 
-    window.location.href = mailtoLink;
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
   return (
     <section className="contact" id="contact">
-
       <div className="contact-container">
 
         <div className="contact-heading">
@@ -53,7 +95,6 @@ ${formData.message}
         <div className="contact-content">
 
           <div className="contact-info">
-
             <h3>Let's Connect</h3>
 
             <p>
@@ -68,30 +109,26 @@ ${formData.message}
 
             <div className="contact-card">
               <h4>GitHub</h4>
-              <a
-                href="https://github.com/devan021203"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://github.com/devan021203"
+                 target="_blank" rel="noopener noreferrer">
                 github.com/devan021203
               </a>
             </div>
 
             <div className="contact-card">
               <h4>LinkedIn</h4>
-              <a
-                href="https://www.linkedin.com/in/devan-sonawane-ab555a375"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <a href="https://www.linkedin.com/in/devan-sonawane-ab555a375"
+                 target="_blank" rel="noopener noreferrer">
                 Visit My LinkedIn
               </a>
             </div>
-
           </div>
 
-          <form className="contact-form" onSubmit={handleSubmit}>
-
+          <form
+            ref={formRef}
+            className="contact-form"
+            onSubmit={handleSendEmail}
+          >
             <h3>Send Me a Message</h3>
 
             <input
@@ -130,16 +167,31 @@ ${formData.message}
               required
             />
 
-            <button type="submit">
-              Send Message ↗
-            </button>
+            <div className="contact-buttons">
 
+              <button
+                type="submit"
+                className="email-btn"
+                disabled={loading}
+              >
+                {loading ? "Sending..." : "Send via Email ✉"}
+              </button>
+
+              <button
+                type="button"
+                className="whatsapp-btn"
+                onClick={handleSendWhatsApp}
+              >
+                Send via WhatsApp ☎
+              </button>
+
+            </div>
+
+            {status && <p role="status">{status}</p>}
           </form>
 
         </div>
-
       </div>
-
     </section>
   );
 }

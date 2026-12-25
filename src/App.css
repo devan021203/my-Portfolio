@@ -641,6 +641,50 @@ html {
   background: #3970e8;
   transform: translateY(-3px);
 }
+/* Two Contact Buttons */
+
+.contact-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 5px;
+}
+
+.contact-buttons button {
+  flex: 1;
+  padding: 14px 15px;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.contact-buttons .email-btn {
+  background: #5b8cff;
+  color: white;
+}
+
+.contact-buttons .whatsapp-btn {
+  background: #25D366;
+  color: white;
+}
+
+.contact-buttons button:hover {
+  transform: translateY(-3px);
+  opacity: 0.9;
+}
+
+.contact-buttons button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+  .contact-buttons {
+    flex-direction: column;
+  }
+}
 
 /* Responsive Contact */
 
