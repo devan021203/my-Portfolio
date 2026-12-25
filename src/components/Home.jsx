@@ -37,7 +37,7 @@ function Home() {
         </div>
         </div>
         <img
-  src="public/devan.png"
+  src="/devan.png"
   alt="Devan Sonawane"
   className="profile-image"
 />
