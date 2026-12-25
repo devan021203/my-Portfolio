@@ -27,7 +27,7 @@ function Home() {
           </a>
 
             <a
-            href="/Devan-Resume.pdf"
+            href="/Devan%20Resume_python_dev.pdf"
             download
             className="secondary-btn"
             >
